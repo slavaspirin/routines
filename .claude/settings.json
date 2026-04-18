@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PREV=$(cat \"$CLAUDE_PROJECT_DIR/dsa-problems.md\" 2>/dev/null || echo \"(none yet)\"); jq -n --arg prev \"$PREV\" '{hookSpecificOutput: {hookEventName: \"SessionStart\", additionalContext: (\"Daily DSA learning routine. Previously covered problems logged in dsa-problems.md:\\n\\n\" + $prev + \"\\n\\nAt the start of this session, present ONE new DSA problem the user has not seen yet (check the list above to avoid repeats). Include: problem name, difficulty, algorithm/category, problem statement, a small example, and a brief hint about the approach. After presenting, append a new entry to dsa-problems.md using the format `- YYYY-MM-DD: <Name> (<category>, <difficulty>)`, then commit and push the update on the current branch.\")}}'"
+          }
+        ]
+      }
+    ]
+  }
+}
